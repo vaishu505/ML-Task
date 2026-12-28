@@ -3,7 +3,11 @@ from fastapi import FastAPI
 from pydantic import BaseModel
 import pickle
 
-with open("spam_model.pkl", "rb") as file:
+import os
+
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
+with open(os.path.join(BASE_DIR, "spam_model.pkl"), "rb") as file:
     model = pickle.load(file)
 
 app = FastAPI(title="Spam Detection API")
